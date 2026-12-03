@@ -48,6 +48,7 @@
                 field = form("phoneNumber"),
                 label = LabelViewModel(messages("capturePhoneDetails.heading", userName)).asPageHeadingLabel(Large)
             )
+            .withInputType("tel")
             .withWidth(TwoThirds)
             .withHint(Hint(content = HtmlContent(messages("capturePhoneDetails.sub.hint", userName))))
         )
