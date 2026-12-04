@@ -16,6 +16,17 @@ document.addEventListener('DOMContentLoaded', function(event) {
   }
 });
 
+document.querySelectorAll('ul.autocomplete__menu').forEach(menu => {
+    const inputId = menu.getAttribute('aria-labelledby');
+
+    const label = document.querySelector(
+        `label[for="${inputId}"]`
+    );
+
+    if (label?.id) {
+        menu.setAttribute('aria-labelledby', label.id);
+    }
+});
 // This fixes error styling on accessible autocomplete for country selection
 // Everything below should be added to play-frontend-hmrc eventually and then this can all be removed
 

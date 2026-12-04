@@ -103,7 +103,7 @@
                         text = valueOption.label
                     )
                 ),
-                label = LabelViewModel(messages("nfmRegisteredAddress.country"))
+                label = LabelViewModel(messages("nfmRegisteredAddress.country")).withAttribute("id" -> "countryCodeLabel")
             ).withCssClass("govuk-input")
             .withFormGroupClasses("govuk-!-width-two-thirds")
             .withHint(Hint(content = Text(messages("nfmRegisteredAddress.country.hint"))))
