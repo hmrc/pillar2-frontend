@@ -141,9 +141,10 @@ class TransactionHistoryViewSpec extends ViewSpecBase {
     }
 
     "have the correct unallocated payment amount shown" in {
-      groupViewParagraphs.get(2).text() mustBe "Unallocated amount: £500"
+      val h2Elements: Elements = groupView.getElementsByTag("h2")
+      h2Elements.get(0).text() mustBe "Unallocated amount: £500"
       groupViewParagraphs
-        .get(3)
+        .get(2)
         .text() mustBe "Unallocated amounts are payments received that have not been allocated to a charge yet." +
         " If you have made a payment for an existing charge this will usually update over night and you will see it appear in the transaction details."
     }
@@ -243,11 +244,11 @@ class TransactionHistoryViewSpec extends ViewSpecBase {
 
     "have an 'Outstanding payments' heading" in {
       val h2Elements: Elements = groupView.getElementsByTag("h2")
-      h2Elements.get(0).text() mustBe "Outstanding payments"
+      h2Elements.get(1).text() mustBe "Outstanding payments"
     }
 
     "show the correct transaction history description" in {
-      groupViewParagraphs.get(4).text mustBe "Find full details of any payments due, including penalties and interest."
+      groupViewParagraphs.get(3).text mustBe "Find full details of any payments due, including penalties and interest."
     }
 
     "show the correct outstanding payments link" in {
