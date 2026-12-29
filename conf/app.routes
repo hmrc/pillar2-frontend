@@ -584,3 +584,4 @@ GET       /below-threshold-notification/under-enquiry-warning                   
 POST      /below-threshold-notification/under-enquiry-warning                                       controllers.btn.BTNUnderEnquiryWarningController.onSubmit
 
 GET       /submission-in-progress/:submission                                                       controllers.WaitingRoomController.onPageLoad(submission: models.longrunningsubmissions.LongRunningSubmission)
+GET       /view-ultimate-parent-entity-details                                                      controllers.UpeDetailsController.onPageLoad()

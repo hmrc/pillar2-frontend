@@ -1979,3 +1979,11 @@ btn.underEnquiryWarning.p2 = If you continue, the Below-Threshold Notification w
 btn.underEnquiryWarning.continue = Continue
 btn.underEnquiryWarning.returnToHomePageText.link = Return to home page
 btn.underEnquiry.cancel.link = Cancel and return to homepage
+
+upeDetails.title = View Ultimate Parent Entity details
+upeDetails.organisationName = UPE name
+upeDetails.address = UPE registered office
+upeDetails.emailAddress =UPE email address
+upeDetails.telephone = UPE telephone number
+upeDetails.notProvided = Not provided
+upeDetails.incorrectDetails = If any of the details shown are incorrect, email the Pillar 2 team at
