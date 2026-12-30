@@ -356,6 +356,16 @@ upeCheckYourAnswers.title = Check your answers for ultimate parent details
 upeCheckYourAnswers.heading = Check your answers for ultimate parent details
 upeCheckYourAnswers.heading.caption = Group details
 
+viewFilingMemberDetails.title = View filing member details
+viewFilingMemberDetails.heading = View filing member details
+viewFilingMemberDetails.FilingMemberName = Filing member name
+viewFilingMemberDetails.FilingMemberAddress = Filing member registered office
+viewFilingMemberDetails.upeDefault = The Ultimate Parent Entity is the default filing member.
+viewFilingMemberDetails.replace.nfm =If the Ultimate Parent Entity has nominated a new filing member,or if the Ultimate Parent Entity is now the default filing member,
+viewFilingMemberDetails.replace.upe =If the Ultimate Parent Entity has nominated a new filing member,
+viewFilingMemberDetails.replace.link = find out how to replace the filing member
+viewFilingMemberDetails.incorrect = If any of the details shown are incorrect, email the pillar2 team at
+
 nfmCheckYourAnswers.title = Check your answers for filing member details
 nfmCheckYourAnswers.heading = Check your answers for filing member details
 nfmCheckYourAnswers.heading.caption = Business details
@@ -965,9 +975,14 @@ homepage.payments.stoodoverCharges.linkText = View stoodover charges
 homepage.payments.repayments.linkText = Request a repayment
 homepage.payments.tags.paid = Paid
 
+homepage.manageAccount.viewMemberDetails.linkText = View filing member details
+homepage.manageAccount.agent.viewMemberDetails.body = View the details of the current filing member.
+homepage.manageAccount.viewMemberDetails.body = View the details of the current filing member.
+
 homepage.manageAccount.title = Manage account
 homepage.manageAccount.registrationDate = Registration date
 homepage.manageAccount.manageContactDetails.linkText = Manage contact details
+
 homepage.manageAccount.manageContactDetails.body = Edit the details we use to contact you about Pillar 2 Top-up Taxes.
 homepage.manageAccount.agent.manageContactDetails.body = Edit the details we use to contact your client about Pillar 2 Top-up Taxes.
 homepage.manageAccount.manageGroupDetails.linkText = Manage group details
