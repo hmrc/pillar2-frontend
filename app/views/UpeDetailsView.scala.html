@@ -1,0 +1,120 @@
+@*
+ * Copyright 2026 HM Revenue & Customs
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ *@
+
+@import config.FrontendAppConfig
+@import models.subscription.UpeDetails
+@import models.subscription.UpeCorrespAddressDetails
+@import models.subscription.ContactDetailsType
+@import utils.countryOptions.CountryOptions
+@import views.html.templates.Layout
+@import views.html.components.gds._
+
+@this(
+layout: Layout,
+paragraphMessageWithLink: ParagraphMessageWithLink,
+sectionHeader: sectionHeader,
+countryOptions: CountryOptions
+)
+
+@(
+upeDetails: UpeDetails,
+addressDetails: UpeCorrespAddressDetails,
+contactDetails: ContactDetailsType,
+isAgent: Boolean,
+organisationName: Option[String],
+plrReference: String
+)(implicit request: Request[_], appConfig: FrontendAppConfig, messages: Messages)
+
+@layout(
+pageTitle = s"${messages("upeDetails.title")} - ${messages("service.name")} - ${messages("site.govuk")}",
+showBackLink = true
+) {
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-full">
+        @if(isAgent && organisationName.isDefined) {
+        <h2 class="govuk-caption-m hmrc-caption-m govuk-!-margin-bottom-10">
+            <span class="govuk-!-font-weight-bold">@messages("homepage.group"):</span>
+            @organisationName.get
+            <span class="govuk-!-font-weight-bold">@messages("homepage.id"):</span>
+            @plrReference
+        </h2>
+        }
+        <h1 class="govuk-heading-l">
+            @messages("upeDetails.title")
+        </h1>
+
+        <dl class="govuk-summary-list">
+
+            <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">
+                    @messages("upeDetails.organisationName")
+                </dt>
+                <dd class="govuk-summary-list__value">
+                    @upeDetails.organisationName
+                </dd>
+            </div>
+
+            <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">
+                    @messages("upeDetails.address")
+                </dt>
+                <dd class="govuk-summary-list__value">
+                    @addressDetails.addressLine1
+                    @for(line <- Seq(
+                    addressDetails.addressLine2,
+                    addressDetails.addressLine3,
+                    addressDetails.addressLine4,
+                    addressDetails.postCode
+                    ).flatten) {
+                    <br/>
+                    @line
+                    }
+                    <br/>
+                    @countryOptions.getCountryNameFromCode(addressDetails.countryCode)
+                </dd>
+            </div>
+
+            <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">
+                    @messages("upeDetails.emailAddress")
+                </dt>
+                <dd class="govuk-summary-list__value">
+                    @contactDetails.emailAddress
+                </dd>
+            </div>
+
+            <div class="govuk-summary-list__row">
+                <dt class="govuk-summary-list__key">
+                    @messages("upeDetails.telephone")
+                </dt>
+                <dd class="govuk-summary-list__value">
+                    @contactDetails.phone.getOrElse(messages("upeDetails.notProvided"))
+                </dd>
+            </div>
+
+        </dl>
+
+        @paragraphMessageWithLink(
+        message1 = Some(messages("upeDetails.incorrectDetails")),
+        linkMessage = appConfig.pillar2mailbox,
+        linkUrl = s"mailto:${appConfig.pillar2mailbox}",
+        linkFullStop = true
+        )
+
+    </div>
+</div>
+}
